@@ -1,6 +1,7 @@
 package ru.school226.magicwoods.model
 
 import io.ktor.client.HttpClient
+import io.ktor.client.engine.cio.CIO
 import io.ktor.client.request.get
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
@@ -12,13 +13,6 @@ import kotlin.time.Duration.Companion.seconds
 
 class MapApi(private val client: HttpClient) {
     suspend fun getTrees(): ApiResult<List<TreeDto>> {
-        delay((0..3).random().seconds)
-
-        when ((1..6).random()) {
-            1 -> return ApiResult.Network
-            2 -> return ApiResult.Failure("Что-то плохое случилось!")
-        }
-
         return call(::parseList) {
             client.get("api/map/trees")
         }

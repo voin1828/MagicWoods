@@ -12,6 +12,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,7 +31,9 @@ fun MapScreen(container: AppContainer) {
 
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    viewModel.startMapUpdating()
+    LaunchedEffect(Unit) {
+        viewModel.updateMap()
+    }
 
     Column(
         modifier = Modifier.padding(16.dp),
@@ -44,6 +47,12 @@ fun MapScreen(container: AppContainer) {
             } else {
                 Text("Ошибка: ${state.error}", color = Color.Red)
             }
+        }
+        Button(
+            enabled = !state.isLoading,
+            onClick = { viewModel.updateMap() }
+        ) {
+            Text("Обновить")
         }
         Spacer(modifier = Modifier.height(10.dp))
 
